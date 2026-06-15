@@ -103,10 +103,7 @@ class ProductDetailViewModel @Inject constructor(
                         category = p.category,
                         salePrice = p.salePrice,
                         minStockAlert = p.minStockAlert,
-                        photoUri = newPhotoUri,
-                        photoCropX = null,
-                        photoCropY = null,
-                        photoCropScale = null
+                        photoUri = newPhotoUri
                     )
                     saveProductUseCase(request)
                     _events.emit(ProductDetailEvent.ShowSnackbar("Imagen actualizada correctamente"))
@@ -117,7 +114,7 @@ class ProductDetailViewModel @Inject constructor(
         }
     }
 
-    fun onCropSaved(cropX: Float, cropY: Float, cropScale: Float) {
+    fun onCropSaved(newPhotoUri: String) {
         viewModelScope.launch {
             val currentState = _uiState.value
             if (currentState is ProductDetailUiState.Success) {
@@ -132,10 +129,7 @@ class ProductDetailViewModel @Inject constructor(
                         category = p.category,
                         salePrice = p.salePrice,
                         minStockAlert = p.minStockAlert,
-                        photoUri = p.photoUri,
-                        photoCropX = cropX,
-                        photoCropY = cropY,
-                        photoCropScale = cropScale
+                        photoUri = newPhotoUri
                     )
                     saveProductUseCase(request)
                     _events.emit(ProductDetailEvent.ShowSnackbar("Recorte guardado correctamente"))

@@ -13,8 +13,5 @@ data class SaveProductRequest(
     val category: Category?,
     val salePrice: Double,
     val minStockAlert: Double,
-    val photoUri: String?,
-    val photoCropX: Float?,
-    val photoCropY: Float?,
-    val photoCropScale: Float?
+    val photoUri: String?
 )

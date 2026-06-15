@@ -52,7 +52,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -61,7 +60,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.example.inventoryappmultimod.core.designsystem.theme.Dimens
 import com.example.inventoryappmultimod.core.ui.components.ErrorMessage
-import com.example.inventoryappmultimod.core.ui.components.ImageCropEditor
+import com.example.inventoryappmultimod.core.ui.components.ImageCropper
 import com.example.inventoryappmultimod.core.ui.components.ImageViewerDialog
 import com.example.inventoryappmultimod.core.ui.components.InfoRow
 import com.example.inventoryappmultimod.core.ui.components.InventoryTopAppBar
@@ -152,8 +151,8 @@ fun ProductDetailScreen(
                                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
                             )
                         },
-                        onCropSaved = { cropX, cropY, cropScale ->
-                            viewModel.onCropSaved(cropX, cropY, cropScale)
+                        onCropSaved = { newUri ->
+                            viewModel.onCropSaved(newUri)
                         }
                     )
                 }
@@ -186,7 +185,7 @@ private fun ProductDetailContent(
     onRegisterSale: () -> Unit,
     onViewHistory: () -> Unit,
     onEditImage: () -> Unit,
-    onCropSaved: (Float, Float, Float) -> Unit
+    onCropSaved: (String) -> Unit
 ) {
     val scrollState = rememberScrollState()
     val grossProfit = product.salePrice - product.weightedAverageCost
@@ -203,9 +202,6 @@ private fun ProductDetailContent(
     ) {
         ProductImage(
             photoUri = product.photoUri,
-            cropX = product.photoCropX,
-            cropY = product.photoCropY,
-            cropScale = product.photoCropScale,
             onEditImage = onEditImage,
             onCropSaved = onCropSaved
         )
@@ -277,11 +273,8 @@ private fun ProductDetailContent(
 @Composable
 private fun ProductImage(
     photoUri: String?,
-    cropX: Float?,
-    cropY: Float?,
-    cropScale: Float?,
     onEditImage: () -> Unit,
-    onCropSaved: (Float, Float, Float) -> Unit
+    onCropSaved: (String) -> Unit
 ) {
     var showFullscreen by remember { mutableStateOf(false) }
     var showCropEditor by remember { mutableStateOf(false) }
@@ -302,14 +295,7 @@ private fun ProductImage(
                 AsyncImage(
                     model = photoUri,
                     contentDescription = "Imagen del producto",
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .graphicsLayer(
-                            scaleX = cropScale ?: 1f,
-                            scaleY = cropScale ?: 1f,
-                            translationX = cropX ?: 0f,
-                            translationY = cropY ?: 0f
-                        ),
+                    modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
                 IconButton(
@@ -380,16 +366,13 @@ private fun ProductImage(
     }
 
     if (showCropEditor && photoUri != null) {
-        ImageCropEditor(
-            photoUri = photoUri,
-            initialCropX = cropX,
-            initialCropY = cropY,
-            initialCropScale = cropScale,
-            onDismiss = { showCropEditor = false },
-            onSave = { newCropX, newCropY, newCropScale ->
-                onCropSaved(newCropX, newCropY, newCropScale)
+        ImageCropper(
+            sourceUri = photoUri,
+            onCropped = { newUri ->
+                onCropSaved(newUri)
                 showCropEditor = false
-            }
+            },
+            onDismiss = { showCropEditor = false }
         )
     }
 }

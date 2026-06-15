@@ -46,7 +46,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -278,10 +277,7 @@ private fun ProductListItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             ProductThumbnail(
-                photoUri = product.photoUri,
-                cropX = product.photoCropX,
-                cropY = product.photoCropY,
-                cropScale = product.photoCropScale
+                photoUri = product.photoUri
             )
 
             Spacer(modifier = Modifier.width(12.dp))
@@ -325,9 +321,6 @@ private fun ProductListItem(
 @Composable
 private fun ProductThumbnail(
     photoUri: String?,
-    cropX: Float? = null,
-    cropY: Float? = null,
-    cropScale: Float? = null,
     modifier: Modifier = Modifier
 ) {
     if (photoUri != null) {
@@ -336,13 +329,7 @@ private fun ProductThumbnail(
             contentDescription = null,
             modifier = modifier
                 .size(56.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .graphicsLayer(
-                    scaleX = cropScale ?: 1f,
-                    scaleY = cropScale ?: 1f,
-                    translationX = cropX ?: 0f,
-                    translationY = cropY ?: 0f
-                ),
+                .clip(RoundedCornerShape(12.dp)),
             contentScale = ContentScale.Crop
         )
     } else {

@@ -10,9 +10,6 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import javax.inject.Singleton
 
 @Module
@@ -27,18 +24,17 @@ object DatabaseModule {
             AppDatabase::class.java,
             "inventory_database.db"
         )
+            .fallbackToDestructiveMigration()
             .addCallback(object : RoomDatabase.Callback() {
                 override fun onCreate(db: SupportSQLiteDatabase) {
                     super.onCreate(db)
-                    CoroutineScope(Dispatchers.IO).launch {
-                        db.execSQL(
-                            """
-                            INSERT INTO businesses (id, name, description, currencySymbol, createdAt, remoteId, syncedAt, pendingSync)
-                            VALUES ('business-default', 'Mi Negocio', NULL, '$', ?, NULL, NULL, 0)
-                            """.trimIndent(),
-                            arrayOf(System.currentTimeMillis())
-                        )
-                    }
+                    db.execSQL(
+                        """
+                        INSERT INTO businesses (id, name, description, currencySymbol, createdAt, remoteId, syncedAt, pendingSync)
+                        VALUES ('business-default', 'Mi Negocio', NULL, '$', ?, NULL, NULL, 0)
+                        """.trimIndent(),
+                        arrayOf(System.currentTimeMillis())
+                    )
                 }
             })
             .build()

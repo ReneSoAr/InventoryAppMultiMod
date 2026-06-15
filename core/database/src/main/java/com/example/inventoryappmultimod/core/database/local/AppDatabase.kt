@@ -21,8 +21,8 @@ import com.example.inventoryappmultimod.core.database.local.entity.SyncQueueEnti
         StockMovementEntity::class,
         SyncQueueEntity::class
     ],
-    version = 2,
-    exportSchema = true
+    version = 3,
+    exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun businessDao(): BusinessDao

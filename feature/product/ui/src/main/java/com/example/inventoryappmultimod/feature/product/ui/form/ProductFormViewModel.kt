@@ -56,10 +56,7 @@ class ProductFormViewModel @Inject constructor(
                 categories = emptyList(),
                 errors = emptyMap(),
                 isEditMode = false,
-                photoUri = null,
-                photoCropX = null,
-                photoCropY = null,
-                photoCropScale = null
+                photoUri = null
             )
         }
     }
@@ -86,10 +83,7 @@ class ProductFormViewModel @Inject constructor(
                         categories = emptyList(),
                         errors = emptyMap(),
                         isEditMode = true,
-                        photoUri = it.photoUri,
-                        photoCropX = it.photoCropX,
-                        photoCropY = it.photoCropY,
-                        photoCropScale = it.photoCropScale
+                        photoUri = it.photoUri
                     )
                 } ?: run {
                     _uiState.value = ProductFormUiState.Error("Producto no encontrado")
@@ -127,7 +121,7 @@ class ProductFormViewModel @Inject constructor(
     }
 
     fun onPhotoUriChange(uri: String?) {
-        updateFormState { it.copy(photoUri = uri, photoCropX = null, photoCropY = null, photoCropScale = null) }
+        updateFormState { it.copy(photoUri = uri) }
     }
 
     fun onCreateCategory(name: String) {
@@ -166,10 +160,7 @@ class ProductFormViewModel @Inject constructor(
                     category = currentState.selectedCategory,
                     salePrice = currentState.salePrice.toDouble(),
                     minStockAlert = currentState.minStockAlert.toDoubleOrNull() ?: 0.0,
-                    photoUri = currentState.photoUri,
-                    photoCropX = currentState.photoCropX,
-                    photoCropY = currentState.photoCropY,
-                    photoCropScale = currentState.photoCropScale
+                    photoUri = currentState.photoUri
                 )
                 saveProductUseCase(request)
                 _events.emit(ProductFormEvent.NavigateBack)
@@ -211,10 +202,7 @@ sealed class ProductFormUiState {
         val categories: List<Category>,
         val errors: Map<String, String>,
         val isEditMode: Boolean,
-        val photoUri: String?,
-        val photoCropX: Float? = null,
-        val photoCropY: Float? = null,
-        val photoCropScale: Float? = null
+        val photoUri: String?
     ) : ProductFormUiState()
     data class Error(val message: String) : ProductFormUiState()
 }

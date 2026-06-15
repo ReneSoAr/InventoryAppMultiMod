@@ -1,6 +1,0 @@
-/home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/product/ui/src/main/java/com/example/inventoryappmultimod/feature/product/ui/list/ProductListScreen.kt
-/home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/product/ui/src/main/java/com/example/inventoryappmultimod/feature/product/ui/detail/ProductDetailScreen.kt
-/home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/product/ui/src/main/java/com/example/inventoryappmultimod/feature/product/ui/detail/ProductDetailViewModel.kt
-/home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/product/ui/src/main/java/com/example/inventoryappmultimod/feature/product/ui/form/ProductFormViewModel.kt
-/home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/product/ui/src/main/java/com/example/inventoryappmultimod/feature/product/ui/list/ProductListViewModel.kt
-/home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/product/ui/src/main/java/com/example/inventoryappmultimod/feature/product/ui/form/ProductFormScreen.kt

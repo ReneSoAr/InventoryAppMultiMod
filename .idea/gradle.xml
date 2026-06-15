@@ -4,12 +4,62 @@
   <component name="GradleSettings">
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$PROJECT_DIR$/build-logic" name="build-logic">
+                <projects>
+                  <project path="$PROJECT_DIR$/build-logic" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
         <option name="testRunner" value="CHOOSE_PER_TEST" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/app" />
+            <option value="$PROJECT_DIR$/build-logic" />
+            <option value="$PROJECT_DIR$/core" />
+            <option value="$PROJECT_DIR$/core/common" />
+            <option value="$PROJECT_DIR$/core/database" />
+            <option value="$PROJECT_DIR$/core/designsystem" />
+            <option value="$PROJECT_DIR$/core/ui" />
+            <option value="$PROJECT_DIR$/feature" />
+            <option value="$PROJECT_DIR$/feature/barcode" />
+            <option value="$PROJECT_DIR$/feature/barcode/data" />
+            <option value="$PROJECT_DIR$/feature/barcode/domain" />
+            <option value="$PROJECT_DIR$/feature/barcode/ui" />
+            <option value="$PROJECT_DIR$/feature/business" />
+            <option value="$PROJECT_DIR$/feature/business/data" />
+            <option value="$PROJECT_DIR$/feature/business/domain" />
+            <option value="$PROJECT_DIR$/feature/business/ui" />
+            <option value="$PROJECT_DIR$/feature/category" />
+            <option value="$PROJECT_DIR$/feature/category/data" />
+            <option value="$PROJECT_DIR$/feature/category/domain" />
+            <option value="$PROJECT_DIR$/feature/category/ui" />
+            <option value="$PROJECT_DIR$/feature/dashboard" />
+            <option value="$PROJECT_DIR$/feature/dashboard/data" />
+            <option value="$PROJECT_DIR$/feature/dashboard/domain" />
+            <option value="$PROJECT_DIR$/feature/dashboard/ui" />
+            <option value="$PROJECT_DIR$/feature/movement" />
+            <option value="$PROJECT_DIR$/feature/movement/data" />
+            <option value="$PROJECT_DIR$/feature/movement/domain" />
+            <option value="$PROJECT_DIR$/feature/movement/ui" />
+            <option value="$PROJECT_DIR$/feature/product" />
+            <option value="$PROJECT_DIR$/feature/product/data" />
+            <option value="$PROJECT_DIR$/feature/product/domain" />
+            <option value="$PROJECT_DIR$/feature/product/ui" />
+            <option value="$PROJECT_DIR$/feature/reports" />
+            <option value="$PROJECT_DIR$/feature/reports/data" />
+            <option value="$PROJECT_DIR$/feature/reports/domain" />
+            <option value="$PROJECT_DIR$/feature/reports/ui" />
+            <option value="$PROJECT_DIR$/feature/statistics" />
+            <option value="$PROJECT_DIR$/feature/statistics/data" />
+            <option value="$PROJECT_DIR$/feature/statistics/domain" />
+            <option value="$PROJECT_DIR$/feature/statistics/ui" />
           </set>
         </option>
       </GradleProjectSettings>

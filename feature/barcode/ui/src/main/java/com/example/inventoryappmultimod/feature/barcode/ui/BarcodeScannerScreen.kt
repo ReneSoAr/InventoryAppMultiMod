@@ -7,6 +7,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.view.ViewGroup
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.foundation.Canvas
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -47,8 +49,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -304,20 +311,30 @@ private fun CameraPreviewWithOverlay(
             update = { }
         )
 
-        Box(modifier = Modifier.fillMaxSize()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.scrim)
-            )
+        val overlayColor = Color.Black.copy(alpha = 0.5f)
+        val scanWidthPx = with(LocalDensity.current) { 280.dp.toPx() }
+        val scanHeightPx = with(LocalDensity.current) { 180.dp.toPx() }
+        val cornerRadiusPx = with(LocalDensity.current) { 16.dp.toPx() }
 
-            Box(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(width = 280.dp, height = 180.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(Color.Transparent)
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val holeLeft = (size.width - scanWidthPx) / 2
+            val holeTop = (size.height - scanHeightPx) / 2
+
+            val rect = Rect(0f, 0f, size.width, size.height)
+            val hole = RoundRect(
+                left = holeLeft,
+                top = holeTop,
+                right = holeLeft + scanWidthPx,
+                bottom = holeTop + scanHeightPx,
+                radiusX = cornerRadiusPx,
+                radiusY = cornerRadiusPx
             )
+            val path = Path().apply {
+                addRect(rect)
+                addRoundRect(hole)
+                fillType = PathFillType.EvenOdd
+            }
+            drawPath(path, overlayColor)
         }
 
         Text(

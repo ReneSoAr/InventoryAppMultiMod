@@ -18,9 +18,6 @@ fun ProductEntity.toDomain(category: Category? = null): Product = Product(
     currentStock = currentStock,
     minStockAlert = minStockAlert,
     photoUri = photoUri,
-    photoCropX = photoCropX,
-    photoCropY = photoCropY,
-    photoCropScale = photoCropScale,
     createdAt = createdAt,
     updatedAt = updatedAt
 )
@@ -37,9 +34,6 @@ fun Product.toEntity(): ProductEntity = ProductEntity(
     currentStock = currentStock,
     minStockAlert = minStockAlert,
     photoUri = photoUri,
-    photoCropX = photoCropX,
-    photoCropY = photoCropY,
-    photoCropScale = photoCropScale,
     createdAt = createdAt,
     updatedAt = updatedAt,
     remoteId = null,

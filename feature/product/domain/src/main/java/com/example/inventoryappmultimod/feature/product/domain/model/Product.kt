@@ -16,9 +16,6 @@ data class Product(
     val currentStock: Double,
     val minStockAlert: Double,
     val photoUri: String?,
-    val photoCropX: Float? = null,
-    val photoCropY: Float? = null,
-    val photoCropScale: Float? = null,
     val createdAt: Long,
     val updatedAt: Long
 )

@@ -58,13 +58,13 @@ public class AppDatabase_Impl : AppDatabase() {
   }
 
   protected override fun createOpenDelegate(): RoomOpenDelegate {
-    val _openDelegate: RoomOpenDelegate = object : RoomOpenDelegate(2,
-        "dc2f543aa6d0509d11f3ff3319d978d1", "3dc53016acc079c61284616840583924") {
+    val _openDelegate: RoomOpenDelegate = object : RoomOpenDelegate(3,
+        "280e47f4642aa97ca052152ff49db983", "fe2f9c77b3389ff14720da7027473d1d") {
       public override fun createAllTables(connection: SQLiteConnection) {
         connection.execSQL("CREATE TABLE IF NOT EXISTS `businesses` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `description` TEXT, `currencySymbol` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `remoteId` TEXT, `syncedAt` INTEGER, `pendingSync` INTEGER NOT NULL, PRIMARY KEY(`id`))")
         connection.execSQL("CREATE TABLE IF NOT EXISTS `categories` (`id` TEXT NOT NULL, `businessId` TEXT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `remoteId` TEXT, `syncedAt` INTEGER, `pendingSync` INTEGER NOT NULL, PRIMARY KEY(`id`))")
         connection.execSQL("CREATE INDEX IF NOT EXISTS `index_categories_businessId` ON `categories` (`businessId`)")
-        connection.execSQL("CREATE TABLE IF NOT EXISTS `products` (`id` TEXT NOT NULL, `businessId` TEXT NOT NULL, `name` TEXT NOT NULL, `description` TEXT, `barcode` TEXT, `categoryId` TEXT, `salePrice` REAL NOT NULL, `weightedAverageCost` REAL NOT NULL, `currentStock` REAL NOT NULL, `minStockAlert` REAL NOT NULL, `photoUri` TEXT, `photoCropX` REAL, `photoCropY` REAL, `photoCropScale` REAL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `remoteId` TEXT, `syncedAt` INTEGER, `pendingSync` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`categoryId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`businessId`) REFERENCES `businesses`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )")
+        connection.execSQL("CREATE TABLE IF NOT EXISTS `products` (`id` TEXT NOT NULL, `businessId` TEXT NOT NULL, `name` TEXT NOT NULL, `description` TEXT, `barcode` TEXT, `categoryId` TEXT, `salePrice` REAL NOT NULL, `weightedAverageCost` REAL NOT NULL, `currentStock` REAL NOT NULL, `minStockAlert` REAL NOT NULL, `photoUri` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `remoteId` TEXT, `syncedAt` INTEGER, `pendingSync` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`categoryId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`businessId`) REFERENCES `businesses`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )")
         connection.execSQL("CREATE INDEX IF NOT EXISTS `index_products_businessId` ON `products` (`businessId`)")
         connection.execSQL("CREATE INDEX IF NOT EXISTS `index_products_barcode` ON `products` (`barcode`)")
         connection.execSQL("CREATE INDEX IF NOT EXISTS `index_products_categoryId` ON `products` (`categoryId`)")
@@ -74,7 +74,7 @@ public class AppDatabase_Impl : AppDatabase() {
         connection.execSQL("CREATE INDEX IF NOT EXISTS `index_stock_movements_date` ON `stock_movements` (`date`)")
         connection.execSQL("CREATE TABLE IF NOT EXISTS `sync_queue` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `tableName` TEXT NOT NULL, `recordId` TEXT NOT NULL, `operation` TEXT NOT NULL, `payload` TEXT NOT NULL, `createdAt` INTEGER NOT NULL)")
         connection.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
-        connection.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'dc2f543aa6d0509d11f3ff3319d978d1')")
+        connection.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '280e47f4642aa97ca052152ff49db983')")
       }
 
       public override fun dropAllTables(connection: SQLiteConnection) {
@@ -187,12 +187,6 @@ public class AppDatabase_Impl : AppDatabase() {
             null, TableInfo.CREATED_FROM_ENTITY))
         _columnsProducts.put("photoUri", TableInfo.Column("photoUri", "TEXT", false, 0, null,
             TableInfo.CREATED_FROM_ENTITY))
-        _columnsProducts.put("photoCropX", TableInfo.Column("photoCropX", "REAL", false, 0, null,
-            TableInfo.CREATED_FROM_ENTITY))
-        _columnsProducts.put("photoCropY", TableInfo.Column("photoCropY", "REAL", false, 0, null,
-            TableInfo.CREATED_FROM_ENTITY))
-        _columnsProducts.put("photoCropScale", TableInfo.Column("photoCropScale", "REAL", false, 0,
-            null, TableInfo.CREATED_FROM_ENTITY))
         _columnsProducts.put("createdAt", TableInfo.Column("createdAt", "INTEGER", true, 0, null,
             TableInfo.CREATED_FROM_ENTITY))
         _columnsProducts.put("updatedAt", TableInfo.Column("updatedAt", "INTEGER", true, 0, null,

@@ -11,7 +11,6 @@ import com.example.inventoryappmultimod.core.database.local.entity.ProductEntity
 import javax.`annotation`.processing.Generated
 import kotlin.Boolean
 import kotlin.Double
-import kotlin.Float
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
@@ -39,7 +38,7 @@ public class ProductDao_Impl(
     this.__db = __db
     this.__insertAdapterOfProductEntity = object : EntityInsertAdapter<ProductEntity>() {
       protected override fun createQuery(): String =
-          "INSERT OR REPLACE INTO `products` (`id`,`businessId`,`name`,`description`,`barcode`,`categoryId`,`salePrice`,`weightedAverageCost`,`currentStock`,`minStockAlert`,`photoUri`,`photoCropX`,`photoCropY`,`photoCropScale`,`createdAt`,`updatedAt`,`remoteId`,`syncedAt`,`pendingSync`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+          "INSERT OR REPLACE INTO `products` (`id`,`businessId`,`name`,`description`,`barcode`,`categoryId`,`salePrice`,`weightedAverageCost`,`currentStock`,`minStockAlert`,`photoUri`,`createdAt`,`updatedAt`,`remoteId`,`syncedAt`,`pendingSync`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
 
       protected override fun bind(statement: SQLiteStatement, entity: ProductEntity) {
         statement.bindText(1, entity.id)
@@ -73,40 +72,22 @@ public class ProductDao_Impl(
         } else {
           statement.bindText(11, _tmpPhotoUri)
         }
-        val _tmpPhotoCropX: Float? = entity.photoCropX
-        if (_tmpPhotoCropX == null) {
-          statement.bindNull(12)
-        } else {
-          statement.bindDouble(12, _tmpPhotoCropX.toDouble())
-        }
-        val _tmpPhotoCropY: Float? = entity.photoCropY
-        if (_tmpPhotoCropY == null) {
-          statement.bindNull(13)
-        } else {
-          statement.bindDouble(13, _tmpPhotoCropY.toDouble())
-        }
-        val _tmpPhotoCropScale: Float? = entity.photoCropScale
-        if (_tmpPhotoCropScale == null) {
-          statement.bindNull(14)
-        } else {
-          statement.bindDouble(14, _tmpPhotoCropScale.toDouble())
-        }
-        statement.bindLong(15, entity.createdAt)
-        statement.bindLong(16, entity.updatedAt)
+        statement.bindLong(12, entity.createdAt)
+        statement.bindLong(13, entity.updatedAt)
         val _tmpRemoteId: String? = entity.remoteId
         if (_tmpRemoteId == null) {
-          statement.bindNull(17)
+          statement.bindNull(14)
         } else {
-          statement.bindText(17, _tmpRemoteId)
+          statement.bindText(14, _tmpRemoteId)
         }
         val _tmpSyncedAt: Long? = entity.syncedAt
         if (_tmpSyncedAt == null) {
-          statement.bindNull(18)
+          statement.bindNull(15)
         } else {
-          statement.bindLong(18, _tmpSyncedAt)
+          statement.bindLong(15, _tmpSyncedAt)
         }
         val _tmp: Int = if (entity.pendingSync) 1 else 0
-        statement.bindLong(19, _tmp.toLong())
+        statement.bindLong(16, _tmp.toLong())
       }
     }
     this.__deleteAdapterOfProductEntity = object : EntityDeleteOrUpdateAdapter<ProductEntity>() {
@@ -118,7 +99,7 @@ public class ProductDao_Impl(
     }
     this.__updateAdapterOfProductEntity = object : EntityDeleteOrUpdateAdapter<ProductEntity>() {
       protected override fun createQuery(): String =
-          "UPDATE OR ABORT `products` SET `id` = ?,`businessId` = ?,`name` = ?,`description` = ?,`barcode` = ?,`categoryId` = ?,`salePrice` = ?,`weightedAverageCost` = ?,`currentStock` = ?,`minStockAlert` = ?,`photoUri` = ?,`photoCropX` = ?,`photoCropY` = ?,`photoCropScale` = ?,`createdAt` = ?,`updatedAt` = ?,`remoteId` = ?,`syncedAt` = ?,`pendingSync` = ? WHERE `id` = ?"
+          "UPDATE OR ABORT `products` SET `id` = ?,`businessId` = ?,`name` = ?,`description` = ?,`barcode` = ?,`categoryId` = ?,`salePrice` = ?,`weightedAverageCost` = ?,`currentStock` = ?,`minStockAlert` = ?,`photoUri` = ?,`createdAt` = ?,`updatedAt` = ?,`remoteId` = ?,`syncedAt` = ?,`pendingSync` = ? WHERE `id` = ?"
 
       protected override fun bind(statement: SQLiteStatement, entity: ProductEntity) {
         statement.bindText(1, entity.id)
@@ -152,41 +133,23 @@ public class ProductDao_Impl(
         } else {
           statement.bindText(11, _tmpPhotoUri)
         }
-        val _tmpPhotoCropX: Float? = entity.photoCropX
-        if (_tmpPhotoCropX == null) {
-          statement.bindNull(12)
-        } else {
-          statement.bindDouble(12, _tmpPhotoCropX.toDouble())
-        }
-        val _tmpPhotoCropY: Float? = entity.photoCropY
-        if (_tmpPhotoCropY == null) {
-          statement.bindNull(13)
-        } else {
-          statement.bindDouble(13, _tmpPhotoCropY.toDouble())
-        }
-        val _tmpPhotoCropScale: Float? = entity.photoCropScale
-        if (_tmpPhotoCropScale == null) {
-          statement.bindNull(14)
-        } else {
-          statement.bindDouble(14, _tmpPhotoCropScale.toDouble())
-        }
-        statement.bindLong(15, entity.createdAt)
-        statement.bindLong(16, entity.updatedAt)
+        statement.bindLong(12, entity.createdAt)
+        statement.bindLong(13, entity.updatedAt)
         val _tmpRemoteId: String? = entity.remoteId
         if (_tmpRemoteId == null) {
-          statement.bindNull(17)
+          statement.bindNull(14)
         } else {
-          statement.bindText(17, _tmpRemoteId)
+          statement.bindText(14, _tmpRemoteId)
         }
         val _tmpSyncedAt: Long? = entity.syncedAt
         if (_tmpSyncedAt == null) {
-          statement.bindNull(18)
+          statement.bindNull(15)
         } else {
-          statement.bindLong(18, _tmpSyncedAt)
+          statement.bindLong(15, _tmpSyncedAt)
         }
         val _tmp: Int = if (entity.pendingSync) 1 else 0
-        statement.bindLong(19, _tmp.toLong())
-        statement.bindText(20, entity.id)
+        statement.bindLong(16, _tmp.toLong())
+        statement.bindText(17, entity.id)
       }
     }
   }
@@ -225,9 +188,6 @@ public class ProductDao_Impl(
         val _columnIndexOfCurrentStock: Int = getColumnIndexOrThrow(_stmt, "currentStock")
         val _columnIndexOfMinStockAlert: Int = getColumnIndexOrThrow(_stmt, "minStockAlert")
         val _columnIndexOfPhotoUri: Int = getColumnIndexOrThrow(_stmt, "photoUri")
-        val _columnIndexOfPhotoCropX: Int = getColumnIndexOrThrow(_stmt, "photoCropX")
-        val _columnIndexOfPhotoCropY: Int = getColumnIndexOrThrow(_stmt, "photoCropY")
-        val _columnIndexOfPhotoCropScale: Int = getColumnIndexOrThrow(_stmt, "photoCropScale")
         val _columnIndexOfCreatedAt: Int = getColumnIndexOrThrow(_stmt, "createdAt")
         val _columnIndexOfUpdatedAt: Int = getColumnIndexOrThrow(_stmt, "updatedAt")
         val _columnIndexOfRemoteId: Int = getColumnIndexOrThrow(_stmt, "remoteId")
@@ -274,24 +234,6 @@ public class ProductDao_Impl(
           } else {
             _tmpPhotoUri = _stmt.getText(_columnIndexOfPhotoUri)
           }
-          val _tmpPhotoCropX: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropX)) {
-            _tmpPhotoCropX = null
-          } else {
-            _tmpPhotoCropX = _stmt.getDouble(_columnIndexOfPhotoCropX).toFloat()
-          }
-          val _tmpPhotoCropY: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropY)) {
-            _tmpPhotoCropY = null
-          } else {
-            _tmpPhotoCropY = _stmt.getDouble(_columnIndexOfPhotoCropY).toFloat()
-          }
-          val _tmpPhotoCropScale: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropScale)) {
-            _tmpPhotoCropScale = null
-          } else {
-            _tmpPhotoCropScale = _stmt.getDouble(_columnIndexOfPhotoCropScale).toFloat()
-          }
           val _tmpCreatedAt: Long
           _tmpCreatedAt = _stmt.getLong(_columnIndexOfCreatedAt)
           val _tmpUpdatedAt: Long
@@ -313,7 +255,7 @@ public class ProductDao_Impl(
           _tmp = _stmt.getLong(_columnIndexOfPendingSync).toInt()
           _tmpPendingSync = _tmp != 0
           _item =
-              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpPhotoCropX,_tmpPhotoCropY,_tmpPhotoCropScale,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
+              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
           _result.add(_item)
         }
         _result
@@ -342,9 +284,6 @@ public class ProductDao_Impl(
         val _columnIndexOfCurrentStock: Int = getColumnIndexOrThrow(_stmt, "currentStock")
         val _columnIndexOfMinStockAlert: Int = getColumnIndexOrThrow(_stmt, "minStockAlert")
         val _columnIndexOfPhotoUri: Int = getColumnIndexOrThrow(_stmt, "photoUri")
-        val _columnIndexOfPhotoCropX: Int = getColumnIndexOrThrow(_stmt, "photoCropX")
-        val _columnIndexOfPhotoCropY: Int = getColumnIndexOrThrow(_stmt, "photoCropY")
-        val _columnIndexOfPhotoCropScale: Int = getColumnIndexOrThrow(_stmt, "photoCropScale")
         val _columnIndexOfCreatedAt: Int = getColumnIndexOrThrow(_stmt, "createdAt")
         val _columnIndexOfUpdatedAt: Int = getColumnIndexOrThrow(_stmt, "updatedAt")
         val _columnIndexOfRemoteId: Int = getColumnIndexOrThrow(_stmt, "remoteId")
@@ -390,24 +329,6 @@ public class ProductDao_Impl(
           } else {
             _tmpPhotoUri = _stmt.getText(_columnIndexOfPhotoUri)
           }
-          val _tmpPhotoCropX: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropX)) {
-            _tmpPhotoCropX = null
-          } else {
-            _tmpPhotoCropX = _stmt.getDouble(_columnIndexOfPhotoCropX).toFloat()
-          }
-          val _tmpPhotoCropY: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropY)) {
-            _tmpPhotoCropY = null
-          } else {
-            _tmpPhotoCropY = _stmt.getDouble(_columnIndexOfPhotoCropY).toFloat()
-          }
-          val _tmpPhotoCropScale: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropScale)) {
-            _tmpPhotoCropScale = null
-          } else {
-            _tmpPhotoCropScale = _stmt.getDouble(_columnIndexOfPhotoCropScale).toFloat()
-          }
           val _tmpCreatedAt: Long
           _tmpCreatedAt = _stmt.getLong(_columnIndexOfCreatedAt)
           val _tmpUpdatedAt: Long
@@ -429,7 +350,7 @@ public class ProductDao_Impl(
           _tmp = _stmt.getLong(_columnIndexOfPendingSync).toInt()
           _tmpPendingSync = _tmp != 0
           _result =
-              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpPhotoCropX,_tmpPhotoCropY,_tmpPhotoCropScale,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
+              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
         } else {
           _result = null
         }
@@ -461,9 +382,6 @@ public class ProductDao_Impl(
         val _columnIndexOfCurrentStock: Int = getColumnIndexOrThrow(_stmt, "currentStock")
         val _columnIndexOfMinStockAlert: Int = getColumnIndexOrThrow(_stmt, "minStockAlert")
         val _columnIndexOfPhotoUri: Int = getColumnIndexOrThrow(_stmt, "photoUri")
-        val _columnIndexOfPhotoCropX: Int = getColumnIndexOrThrow(_stmt, "photoCropX")
-        val _columnIndexOfPhotoCropY: Int = getColumnIndexOrThrow(_stmt, "photoCropY")
-        val _columnIndexOfPhotoCropScale: Int = getColumnIndexOrThrow(_stmt, "photoCropScale")
         val _columnIndexOfCreatedAt: Int = getColumnIndexOrThrow(_stmt, "createdAt")
         val _columnIndexOfUpdatedAt: Int = getColumnIndexOrThrow(_stmt, "updatedAt")
         val _columnIndexOfRemoteId: Int = getColumnIndexOrThrow(_stmt, "remoteId")
@@ -509,24 +427,6 @@ public class ProductDao_Impl(
           } else {
             _tmpPhotoUri = _stmt.getText(_columnIndexOfPhotoUri)
           }
-          val _tmpPhotoCropX: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropX)) {
-            _tmpPhotoCropX = null
-          } else {
-            _tmpPhotoCropX = _stmt.getDouble(_columnIndexOfPhotoCropX).toFloat()
-          }
-          val _tmpPhotoCropY: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropY)) {
-            _tmpPhotoCropY = null
-          } else {
-            _tmpPhotoCropY = _stmt.getDouble(_columnIndexOfPhotoCropY).toFloat()
-          }
-          val _tmpPhotoCropScale: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropScale)) {
-            _tmpPhotoCropScale = null
-          } else {
-            _tmpPhotoCropScale = _stmt.getDouble(_columnIndexOfPhotoCropScale).toFloat()
-          }
           val _tmpCreatedAt: Long
           _tmpCreatedAt = _stmt.getLong(_columnIndexOfCreatedAt)
           val _tmpUpdatedAt: Long
@@ -548,7 +448,7 @@ public class ProductDao_Impl(
           _tmp = _stmt.getLong(_columnIndexOfPendingSync).toInt()
           _tmpPendingSync = _tmp != 0
           _result =
-              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpPhotoCropX,_tmpPhotoCropY,_tmpPhotoCropScale,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
+              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
         } else {
           _result = null
         }
@@ -589,9 +489,6 @@ public class ProductDao_Impl(
         val _columnIndexOfCurrentStock: Int = getColumnIndexOrThrow(_stmt, "currentStock")
         val _columnIndexOfMinStockAlert: Int = getColumnIndexOrThrow(_stmt, "minStockAlert")
         val _columnIndexOfPhotoUri: Int = getColumnIndexOrThrow(_stmt, "photoUri")
-        val _columnIndexOfPhotoCropX: Int = getColumnIndexOrThrow(_stmt, "photoCropX")
-        val _columnIndexOfPhotoCropY: Int = getColumnIndexOrThrow(_stmt, "photoCropY")
-        val _columnIndexOfPhotoCropScale: Int = getColumnIndexOrThrow(_stmt, "photoCropScale")
         val _columnIndexOfCreatedAt: Int = getColumnIndexOrThrow(_stmt, "createdAt")
         val _columnIndexOfUpdatedAt: Int = getColumnIndexOrThrow(_stmt, "updatedAt")
         val _columnIndexOfRemoteId: Int = getColumnIndexOrThrow(_stmt, "remoteId")
@@ -638,24 +535,6 @@ public class ProductDao_Impl(
           } else {
             _tmpPhotoUri = _stmt.getText(_columnIndexOfPhotoUri)
           }
-          val _tmpPhotoCropX: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropX)) {
-            _tmpPhotoCropX = null
-          } else {
-            _tmpPhotoCropX = _stmt.getDouble(_columnIndexOfPhotoCropX).toFloat()
-          }
-          val _tmpPhotoCropY: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropY)) {
-            _tmpPhotoCropY = null
-          } else {
-            _tmpPhotoCropY = _stmt.getDouble(_columnIndexOfPhotoCropY).toFloat()
-          }
-          val _tmpPhotoCropScale: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropScale)) {
-            _tmpPhotoCropScale = null
-          } else {
-            _tmpPhotoCropScale = _stmt.getDouble(_columnIndexOfPhotoCropScale).toFloat()
-          }
           val _tmpCreatedAt: Long
           _tmpCreatedAt = _stmt.getLong(_columnIndexOfCreatedAt)
           val _tmpUpdatedAt: Long
@@ -677,7 +556,7 @@ public class ProductDao_Impl(
           _tmp = _stmt.getLong(_columnIndexOfPendingSync).toInt()
           _tmpPendingSync = _tmp != 0
           _item =
-              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpPhotoCropX,_tmpPhotoCropY,_tmpPhotoCropScale,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
+              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
           _result.add(_item)
         }
         _result
@@ -707,9 +586,6 @@ public class ProductDao_Impl(
         val _columnIndexOfCurrentStock: Int = getColumnIndexOrThrow(_stmt, "currentStock")
         val _columnIndexOfMinStockAlert: Int = getColumnIndexOrThrow(_stmt, "minStockAlert")
         val _columnIndexOfPhotoUri: Int = getColumnIndexOrThrow(_stmt, "photoUri")
-        val _columnIndexOfPhotoCropX: Int = getColumnIndexOrThrow(_stmt, "photoCropX")
-        val _columnIndexOfPhotoCropY: Int = getColumnIndexOrThrow(_stmt, "photoCropY")
-        val _columnIndexOfPhotoCropScale: Int = getColumnIndexOrThrow(_stmt, "photoCropScale")
         val _columnIndexOfCreatedAt: Int = getColumnIndexOrThrow(_stmt, "createdAt")
         val _columnIndexOfUpdatedAt: Int = getColumnIndexOrThrow(_stmt, "updatedAt")
         val _columnIndexOfRemoteId: Int = getColumnIndexOrThrow(_stmt, "remoteId")
@@ -756,24 +632,6 @@ public class ProductDao_Impl(
           } else {
             _tmpPhotoUri = _stmt.getText(_columnIndexOfPhotoUri)
           }
-          val _tmpPhotoCropX: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropX)) {
-            _tmpPhotoCropX = null
-          } else {
-            _tmpPhotoCropX = _stmt.getDouble(_columnIndexOfPhotoCropX).toFloat()
-          }
-          val _tmpPhotoCropY: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropY)) {
-            _tmpPhotoCropY = null
-          } else {
-            _tmpPhotoCropY = _stmt.getDouble(_columnIndexOfPhotoCropY).toFloat()
-          }
-          val _tmpPhotoCropScale: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropScale)) {
-            _tmpPhotoCropScale = null
-          } else {
-            _tmpPhotoCropScale = _stmt.getDouble(_columnIndexOfPhotoCropScale).toFloat()
-          }
           val _tmpCreatedAt: Long
           _tmpCreatedAt = _stmt.getLong(_columnIndexOfCreatedAt)
           val _tmpUpdatedAt: Long
@@ -795,7 +653,7 @@ public class ProductDao_Impl(
           _tmp = _stmt.getLong(_columnIndexOfPendingSync).toInt()
           _tmpPendingSync = _tmp != 0
           _item =
-              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpPhotoCropX,_tmpPhotoCropY,_tmpPhotoCropScale,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
+              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
           _result.add(_item)
         }
         _result
@@ -828,9 +686,6 @@ public class ProductDao_Impl(
         val _columnIndexOfCurrentStock: Int = getColumnIndexOrThrow(_stmt, "currentStock")
         val _columnIndexOfMinStockAlert: Int = getColumnIndexOrThrow(_stmt, "minStockAlert")
         val _columnIndexOfPhotoUri: Int = getColumnIndexOrThrow(_stmt, "photoUri")
-        val _columnIndexOfPhotoCropX: Int = getColumnIndexOrThrow(_stmt, "photoCropX")
-        val _columnIndexOfPhotoCropY: Int = getColumnIndexOrThrow(_stmt, "photoCropY")
-        val _columnIndexOfPhotoCropScale: Int = getColumnIndexOrThrow(_stmt, "photoCropScale")
         val _columnIndexOfCreatedAt: Int = getColumnIndexOrThrow(_stmt, "createdAt")
         val _columnIndexOfUpdatedAt: Int = getColumnIndexOrThrow(_stmt, "updatedAt")
         val _columnIndexOfRemoteId: Int = getColumnIndexOrThrow(_stmt, "remoteId")
@@ -877,24 +732,6 @@ public class ProductDao_Impl(
           } else {
             _tmpPhotoUri = _stmt.getText(_columnIndexOfPhotoUri)
           }
-          val _tmpPhotoCropX: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropX)) {
-            _tmpPhotoCropX = null
-          } else {
-            _tmpPhotoCropX = _stmt.getDouble(_columnIndexOfPhotoCropX).toFloat()
-          }
-          val _tmpPhotoCropY: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropY)) {
-            _tmpPhotoCropY = null
-          } else {
-            _tmpPhotoCropY = _stmt.getDouble(_columnIndexOfPhotoCropY).toFloat()
-          }
-          val _tmpPhotoCropScale: Float?
-          if (_stmt.isNull(_columnIndexOfPhotoCropScale)) {
-            _tmpPhotoCropScale = null
-          } else {
-            _tmpPhotoCropScale = _stmt.getDouble(_columnIndexOfPhotoCropScale).toFloat()
-          }
           val _tmpCreatedAt: Long
           _tmpCreatedAt = _stmt.getLong(_columnIndexOfCreatedAt)
           val _tmpUpdatedAt: Long
@@ -916,7 +753,7 @@ public class ProductDao_Impl(
           _tmp = _stmt.getLong(_columnIndexOfPendingSync).toInt()
           _tmpPendingSync = _tmp != 0
           _item =
-              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpPhotoCropX,_tmpPhotoCropY,_tmpPhotoCropScale,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
+              ProductEntity(_tmpId,_tmpBusinessId,_tmpName,_tmpDescription,_tmpBarcode,_tmpCategoryId,_tmpSalePrice,_tmpWeightedAverageCost,_tmpCurrentStock,_tmpMinStockAlert,_tmpPhotoUri,_tmpCreatedAt,_tmpUpdatedAt,_tmpRemoteId,_tmpSyncedAt,_tmpPendingSync)
           _result.add(_item)
         }
         _result

@@ -69,9 +69,6 @@ class SaveProductUseCase @Inject constructor(
                     salePrice = request.salePrice,
                     minStockAlert = request.minStockAlert,
                     photoUri = request.photoUri,
-                    photoCropX = request.photoCropX,
-                    photoCropY = request.photoCropY,
-                    photoCropScale = request.photoCropScale,
                     updatedAt = now
                 )
                 productRepository.update(updated)
@@ -89,9 +86,6 @@ class SaveProductUseCase @Inject constructor(
                 currentStock = 0.0,
                 minStockAlert = request.minStockAlert,
                 photoUri = request.photoUri,
-                photoCropX = request.photoCropX,
-                photoCropY = request.photoCropY,
-                photoCropScale = request.photoCropScale,
                 createdAt = now,
                 updatedAt = now
             )
