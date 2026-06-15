@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest6618369669624095267.xml:2:13-83
+INJECTED from /home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest6618369669624095267.xml:2:13-83
+	package
+		INJECTED from /home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest6618369669624095267.xml
+	xmlns:android
+		ADDED from /home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest6618369669624095267.xml:2:23-81
+uses-sdk
+INJECTED from /home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest6618369669624095267.xml reason: use-sdk injection requested
+INJECTED from /home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest6618369669624095267.xml
+INJECTED from /home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest6618369669624095267.xml
+	android:targetSdkVersion
+		INJECTED from /home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest6618369669624095267.xml
+	android:minSdkVersion
+		INJECTED from /home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest6618369669624095267.xml

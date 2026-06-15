@@ -1,0 +1,2 @@
+/home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/src/main/java/com/example/inventoryappmultimod/feature/statistics/ui/StatisticsScreen.kt
+/home/rene/AndroidStudioProjects/InventoryAppMultiMod/feature/statistics/ui/src/main/java/com/example/inventoryappmultimod/feature/statistics/ui/StatisticsViewModel.kt

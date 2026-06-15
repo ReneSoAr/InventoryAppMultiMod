@@ -1,0 +1,1 @@
+-keep,allowobfuscation,allowshrinking class com.example.inventoryappmultimod.feature.movement.ui.history.MovementHistoryViewModel

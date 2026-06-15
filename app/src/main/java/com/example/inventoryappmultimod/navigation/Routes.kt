@@ -1,0 +1,45 @@
+package com.example.inventoryappmultimod.navigation
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object Dashboard
+
+@Serializable
+data object ProductList
+
+@Serializable
+data class ProductDetail(val productId: String)
+
+@Serializable
+data class ProductForm(val productId: String? = null, val scannedBarcode: String? = null)
+
+@Serializable
+data object StockMovement
+
+@Serializable
+data class StockMovementWithBarcode(
+    val scannedBarcode: String? = null,
+    val scannedProductId: String? = null
+)
+
+@Serializable
+data object MovementHistory
+
+@Serializable
+data class BarcodeScanner(val mode: String)
+
+@Serializable
+data object Statistics
+
+@Serializable
+data object Reports
+
+@Serializable
+data object BusinessList
+
+@Serializable
+data class BusinessForm(val businessId: String? = null)
+
+@Serializable
+data object CategoryList
