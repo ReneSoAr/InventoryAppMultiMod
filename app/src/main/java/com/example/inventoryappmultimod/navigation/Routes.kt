@@ -20,7 +20,8 @@ data object StockMovement
 @Serializable
 data class StockMovementWithBarcode(
     val scannedBarcode: String? = null,
-    val scannedProductId: String? = null
+    val scannedProductId: String? = null,
+    val movementType: String? = null
 )
 
 @Serializable

@@ -18,8 +18,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -33,8 +32,10 @@ class StockMovementViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val businessId = BusinessId("business-default")
-    private val preselectedProductId: String? = savedStateHandle.get<String>("productId")
-    private val initialType: String = savedStateHandle.get<String>("movementType") ?: "IN"
+    private val preselectedProductId: String? = savedStateHandle.get<String>("scannedProductId")
+    private val scannedBarcode: String? = savedStateHandle.get<String>("scannedBarcode")
+    private val initialType: MovementType =
+        if (savedStateHandle.get<String>("movementType") == "OUT") MovementType.OUT else MovementType.IN
 
     private val _uiState = MutableStateFlow<StockMovementUiState>(StockMovementUiState.Loading)
     val uiState: StateFlow<StockMovementUiState> = _uiState.asStateFlow()
@@ -43,58 +44,60 @@ class StockMovementViewModel @Inject constructor(
     val events: SharedFlow<StockMovementEvent> = _events.asSharedFlow()
 
     init {
-        if (preselectedProductId != null) {
-            loadProduct(preselectedProductId)
-        } else {
-            loadProducts()
+        when {
+            scannedBarcode != null -> loadProductByBarcode(scannedBarcode)
+            preselectedProductId != null -> loadProduct(preselectedProductId)
+            else -> loadProducts()
         }
     }
 
     private fun loadProduct(productId: String) {
-        getProductByIdUseCase(ProductId(productId))
-            .onEach { product ->
-                product?.let {
-                    _uiState.value = StockMovementUiState.Form(
-                        type = if (initialType == "OUT") MovementType.OUT else MovementType.IN,
-                        selectedProduct = it,
-                        products = emptyList(),
-                        quantity = "",
-                        unitCost = "",
-                        salePrice = it.salePrice.toString(),
-                        note = "",
-                        errors = emptyMap(),
-                        previewWAC = null,
-                        previewProfit = null,
-                        searchQuery = "",
-                        searchResults = emptyList()
-                    )
-                } ?: run {
-                    _uiState.value = StockMovementUiState.Error("Producto no encontrado")
-                }
+        viewModelScope.launch {
+            val product = getProductByIdUseCase(ProductId(productId)).first()
+            _uiState.value = if (product != null) {
+                createFormState(selectedProduct = product, products = emptyList())
+            } else {
+                StockMovementUiState.Error("Producto no encontrado")
             }
-            .launchIn(viewModelScope)
+        }
+    }
+
+    private fun loadProductByBarcode(barcode: String) {
+        viewModelScope.launch {
+            val product = getProductByBarcodeUseCase(businessId, barcode)
+            if (product != null) {
+                _uiState.value = createFormState(selectedProduct = product, products = emptyList())
+            } else {
+                _events.emit(StockMovementEvent.ShowSnackbar("Producto no encontrado para el código: $barcode"))
+                loadProducts()
+            }
+        }
     }
 
     private fun loadProducts() {
-        getProductsUseCase(businessId)
-            .onEach { products ->
-                _uiState.value = StockMovementUiState.Form(
-                    type = if (initialType == "OUT") MovementType.OUT else MovementType.IN,
-                    selectedProduct = null,
-                    products = products,
-                    quantity = "",
-                    unitCost = "",
-                    salePrice = "",
-                    note = "",
-                    errors = emptyMap(),
-                    previewWAC = null,
-                    previewProfit = null,
-                    searchQuery = "",
-                    searchResults = emptyList()
-                )
-            }
-            .launchIn(viewModelScope)
+        viewModelScope.launch {
+            val products = getProductsUseCase(businessId).first()
+            _uiState.value = createFormState(selectedProduct = null, products = products)
+        }
     }
+
+    private fun createFormState(
+        selectedProduct: Product?,
+        products: List<Product>
+    ): StockMovementUiState.Form = StockMovementUiState.Form(
+        type = initialType,
+        selectedProduct = selectedProduct,
+        products = products,
+        quantity = "",
+        unitCost = "",
+        salePrice = selectedProduct?.salePrice?.toString() ?: "",
+        note = "",
+        errors = emptyMap(),
+        previewWAC = null,
+        previewProfit = null,
+        searchQuery = "",
+        searchResults = emptyList()
+    )
 
     fun onTypeChange(type: MovementType) {
         updateFormState { it.copy(type = type, errors = emptyMap()) }
@@ -126,46 +129,6 @@ class StockMovementViewModel @Inject constructor(
             product.barcode?.contains(query, ignoreCase = true) == true
         }
         updateFormState { it.copy(searchResults = filtered) }
-    }
-
-    fun onBarcodeScanned(barcode: String) {
-        viewModelScope.launch {
-            val product = getProductByBarcodeUseCase(businessId, barcode)
-            if (product != null) {
-                updateFormState {
-                    it.copy(
-                        selectedProduct = product,
-                        salePrice = product.salePrice.toString(),
-                        errors = it.errors - "product",
-                        searchQuery = "",
-                        searchResults = emptyList()
-                    )
-                }
-                _events.emit(StockMovementEvent.ShowSnackbar("Producto encontrado: ${product.name}"))
-            } else {
-                _events.emit(StockMovementEvent.ShowSnackbar("Producto no encontrado para el código: $barcode"))
-            }
-        }
-    }
-
-    fun onProductSelectedById(productId: String) {
-        viewModelScope.launch {
-            getProductByIdUseCase(ProductId(productId))
-                .collect { product ->
-                    product?.let {
-                        updateFormState {
-                            it.copy(
-                                selectedProduct = product,
-                                salePrice = product.salePrice.toString(),
-                                errors = it.errors - "product",
-                                searchQuery = "",
-                                searchResults = emptyList()
-                            )
-                        }
-                        _events.emit(StockMovementEvent.ShowSnackbar("Producto encontrado: ${product.name}"))
-                    }
-                }
-        }
     }
 
     fun onClearProduct() {

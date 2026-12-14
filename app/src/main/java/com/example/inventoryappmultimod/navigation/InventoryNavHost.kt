@@ -30,8 +30,8 @@ fun InventoryNavHost(
     ) {
         composable<Dashboard> {
             DashboardScreen(
-                onNavigateToStockMovement = { productId ->
-                    navController.navigate(StockMovementWithBarcode(scannedProductId = productId))
+                onNavigateToStockMovement = { movementType ->
+                    navController.navigate(StockMovementWithBarcode(movementType = movementType))
                 },
                 onNavigateToProducts = { lowStock ->
                     navController.navigate(ProductList)
@@ -62,8 +62,10 @@ fun InventoryNavHost(
                 productId = route.productId,
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToEdit = { productId -> navController.navigate(ProductForm(productId = productId)) },
-                onNavigateToStockMovement = { productId, _ ->
-                    navController.navigate(StockMovementWithBarcode(scannedProductId = productId))
+                onNavigateToStockMovement = { productId, movementType ->
+                    navController.navigate(
+                        StockMovementWithBarcode(scannedProductId = productId, movementType = movementType)
+                    )
                 },
                 onNavigateToMovementHistory = { _ -> navController.navigate(MovementHistory) }
             )
@@ -79,13 +81,10 @@ fun InventoryNavHost(
             )
         }
 
-        composable<StockMovementWithBarcode> { backStackEntry ->
-            val route = backStackEntry.toRoute<StockMovementWithBarcode>()
+        composable<StockMovementWithBarcode> {
             StockMovementScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onNavigateToScanner = { navController.navigate(BarcodeScanner(mode = "search")) },
-                scannedBarcode = route.scannedBarcode,
-                scannedProductId = route.scannedProductId
+                onNavigateToScanner = { navController.navigate(BarcodeScanner(mode = "search")) }
             )
         }
 
