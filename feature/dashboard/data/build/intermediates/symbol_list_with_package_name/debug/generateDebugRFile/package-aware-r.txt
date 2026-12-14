@@ -1,1 +1,0 @@
-com.example.inventoryappmultimod.feature.dashboard.data

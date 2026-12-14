@@ -1,1 +1,0 @@
--keep,allowobfuscation,allowshrinking class com.example.inventoryappmultimod.feature.reports.ui.ReportsViewModel

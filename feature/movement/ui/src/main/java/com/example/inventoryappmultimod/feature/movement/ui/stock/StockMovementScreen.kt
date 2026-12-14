@@ -66,8 +66,6 @@ import kotlinx.coroutines.flow.collectLatest
 fun StockMovementScreen(
     onNavigateBack: () -> Unit,
     onNavigateToScanner: () -> Unit = {},
-    scannedBarcode: String? = null,
-    scannedProductId: String? = null,
     viewModel: StockMovementViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -79,18 +77,6 @@ fun StockMovementScreen(
                 is StockMovementEvent.NavigateBack -> onNavigateBack()
                 is StockMovementEvent.ShowSnackbar -> snackbarHostState.showSnackbar(event.message)
             }
-        }
-    }
-
-    LaunchedEffect(scannedBarcode) {
-        scannedBarcode?.let {
-            viewModel.onBarcodeScanned(it)
-        }
-    }
-
-    LaunchedEffect(scannedProductId) {
-        scannedProductId?.let {
-            viewModel.onProductSelectedById(it)
         }
     }
 
