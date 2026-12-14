@@ -18,13 +18,15 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class StockMovementViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val recordStockMovementUseCase: RecordStockMovementUseCase,
     private val getProductByIdUseCase: GetProductByIdUseCase,
     private val getProductsUseCase: GetProductsUseCase,
@@ -32,8 +34,8 @@ class StockMovementViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val businessId = BusinessId("business-default")
-    private val preselectedProductId: String? = savedStateHandle.get<String>("scannedProductId")
-    private val scannedBarcode: String? = savedStateHandle.get<String>("scannedBarcode")
+    private val scannedProductIdFlow = savedStateHandle.getStateFlow<String?>("scannedProductId", null)
+    private val scannedBarcodeFlow = savedStateHandle.getStateFlow<String?>("scannedBarcode", null)
     private val initialType: MovementType =
         if (savedStateHandle.get<String>("movementType") == "OUT") MovementType.OUT else MovementType.IN
 
@@ -44,10 +46,26 @@ class StockMovementViewModel @Inject constructor(
     val events: SharedFlow<StockMovementEvent> = _events.asSharedFlow()
 
     init {
-        when {
-            scannedBarcode != null -> loadProductByBarcode(scannedBarcode)
-            preselectedProductId != null -> loadProduct(preselectedProductId)
-            else -> loadProducts()
+        observeScanResults()
+        if (savedStateHandle.get<String>("scannedBarcode") == null &&
+            savedStateHandle.get<String>("scannedProductId") == null
+        ) {
+            loadProducts()
+        }
+    }
+
+    private fun observeScanResults() {
+        viewModelScope.launch {
+            combine(scannedBarcodeFlow, scannedProductIdFlow) { barcode, productId ->
+                barcode to productId
+            }
+                .distinctUntilChanged()
+                .collect { (barcode, productId) ->
+                    when {
+                        barcode != null -> loadProductByBarcode(barcode)
+                        productId != null -> loadProduct(productId)
+                    }
+                }
         }
     }
 
@@ -132,6 +150,8 @@ class StockMovementViewModel @Inject constructor(
     }
 
     fun onClearProduct() {
+        savedStateHandle["scannedProductId"] = null
+        savedStateHandle["scannedBarcode"] = null
         updateFormState {
             it.copy(
                 selectedProduct = null,
