@@ -1,1 +1,0 @@
--keep,allowobfuscation,allowshrinking class com.example.inventoryappmultimod.feature.dashboard.ui.DashboardViewModel
