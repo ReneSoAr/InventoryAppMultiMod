@@ -197,6 +197,32 @@ class StockMovementViewModelTest {
     }
 
     @Test
+    fun `scanner result updates selected product after init`() = runTest(mainDispatcherRule.testDispatcher) {
+        val products = listOf(product(id = "p1"))
+        val scanned = product(id = "p2", salePrice = 30.0)
+        every { getProductsUseCase(any()) } returns flowOf(products)
+        every { getProductByIdUseCase(ProductId("p2")) } returns flowOf(scanned)
+
+        val savedStateHandle = SavedStateHandle()
+        val viewModel = StockMovementViewModel(
+            savedStateHandle = savedStateHandle,
+            recordStockMovementUseCase = recordStockMovementUseCase,
+            getProductByIdUseCase = getProductByIdUseCase,
+            getProductsUseCase = getProductsUseCase,
+            getProductByBarcodeUseCase = getProductByBarcodeUseCase
+        )
+        advanceUntilIdle()
+        assertNull((viewModel.uiState.value as StockMovementUiState.Form).selectedProduct)
+
+        savedStateHandle["scannedProductId"] = "p2"
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value as StockMovementUiState.Form
+        assertEquals(scanned, state.selectedProduct)
+        assertEquals("30.0", state.salePrice)
+    }
+
+    @Test
     fun `search filters by name and barcode case insensitively and clears on blank`() = runTest(mainDispatcherRule.testDispatcher) {
         val arroz = product(id = "p1", name = "Arroz Integral", barcode = "111")
         val leche = product(id = "p2", name = "Leche", barcode = "222ABC")

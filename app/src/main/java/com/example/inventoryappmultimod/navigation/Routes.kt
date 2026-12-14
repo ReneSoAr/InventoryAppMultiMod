@@ -28,7 +28,10 @@ data class StockMovementWithBarcode(
 data object MovementHistory
 
 @Serializable
-data class BarcodeScanner(val mode: String)
+data class BarcodeScanner(
+    val mode: String,
+    val origin: String? = null
+)
 
 @Serializable
 data object Statistics
