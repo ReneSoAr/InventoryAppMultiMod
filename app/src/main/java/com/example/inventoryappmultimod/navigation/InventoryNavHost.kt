@@ -36,7 +36,7 @@ fun InventoryNavHost(
                     navController.navigate(StockMovementWithBarcode(movementType = movementType))
                 },
                 onNavigateToProducts = { lowStock ->
-                    navController.navigate(ProductList)
+                    navController.navigate(ProductList(initialLowStockFilter = lowStock))
                 },
                 onNavigateToMovementHistory = { navController.navigate(MovementHistory) },
                 onNavigateToStatistics = { navController.navigate(Statistics) },
@@ -47,8 +47,10 @@ fun InventoryNavHost(
             )
         }
 
-        composable<ProductList> {
+        composable<ProductList> { backStackEntry ->
+            val route = backStackEntry.toRoute<ProductList>()
             ProductListScreen(
+                initialLowStockFilter = route.initialLowStockFilter,
                 onNavigateToDetail = { productId -> navController.navigate(ProductDetail(productId.value)) },
                 onNavigateToForm = { productId ->
                     navController.navigate(ProductForm(productId = productId?.value))
