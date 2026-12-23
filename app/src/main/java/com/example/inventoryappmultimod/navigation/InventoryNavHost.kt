@@ -17,6 +17,8 @@ import com.example.inventoryappmultimod.feature.product.ui.list.ProductListScree
 import com.example.inventoryappmultimod.feature.reports.ui.ReportsScreen
 import com.example.inventoryappmultimod.feature.statistics.ui.StatisticsScreen
 
+private const val SCANNER_ORIGIN_STOCK_MOVEMENT = "stockMovement"
+
 @Composable
 fun InventoryNavHost(
     navController: NavHostController,
@@ -84,7 +86,11 @@ fun InventoryNavHost(
         composable<StockMovementWithBarcode> {
             StockMovementScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onNavigateToScanner = { navController.navigate(BarcodeScanner(mode = "search")) }
+                onNavigateToScanner = {
+                    navController.navigate(
+                        BarcodeScanner(mode = "search", origin = SCANNER_ORIGIN_STOCK_MOVEMENT)
+                    )
+                }
             )
         }
 
@@ -97,6 +103,7 @@ fun InventoryNavHost(
 
         composable<BarcodeScanner> { backStackEntry ->
             val route = backStackEntry.toRoute<BarcodeScanner>()
+            val fromStockMovement = route.origin == SCANNER_ORIGIN_STOCK_MOVEMENT
             BarcodeScannerScreen(
                 mode = route.mode,
                 onNavigateBack = { navController.popBackStack() },
@@ -105,12 +112,28 @@ fun InventoryNavHost(
                     navController.navigate(ProductForm(scannedBarcode = barcode))
                 },
                 onProductFound = { productId ->
-                    navController.popBackStack()
-                    navController.navigate(ProductDetail(productId))
+                    if (fromStockMovement) {
+                        navController.previousBackStackEntry?.savedStateHandle?.set(
+                            "scannedProductId",
+                            productId
+                        )
+                        navController.popBackStack()
+                    } else {
+                        navController.popBackStack()
+                        navController.navigate(ProductDetail(productId))
+                    }
                 },
                 onCreateProduct = { barcode ->
-                    navController.popBackStack()
-                    navController.navigate(ProductForm(scannedBarcode = barcode))
+                    if (fromStockMovement) {
+                        navController.previousBackStackEntry?.savedStateHandle?.set(
+                            "scannedBarcode",
+                            barcode
+                        )
+                        navController.popBackStack()
+                    } else {
+                        navController.popBackStack()
+                        navController.navigate(ProductForm(scannedBarcode = barcode))
+                    }
                 }
             )
         }
