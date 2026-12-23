@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 data object Dashboard
 
 @Serializable
-data object ProductList
+data class ProductList(val initialLowStockFilter: Boolean = false)
 
 @Serializable
 data class ProductDetail(val productId: String)
