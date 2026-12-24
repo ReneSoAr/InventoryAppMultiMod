@@ -3,6 +3,7 @@ package com.example.inventoryappmultimod.feature.movement.domain.usecase
 import com.example.inventoryappmultimod.core.common.BusinessId
 import com.example.inventoryappmultimod.core.common.ProductId
 import com.example.inventoryappmultimod.core.common.StockMovementId
+import com.example.inventoryappmultimod.core.common.transaction.TransactionRunner
 import com.example.inventoryappmultimod.feature.movement.domain.model.DashboardMetrics
 import com.example.inventoryappmultimod.feature.movement.domain.model.MonthlyProfit
 import com.example.inventoryappmultimod.feature.movement.domain.model.MovementType
@@ -46,7 +47,8 @@ class GetStockMovementsUseCase @Inject constructor(
 
 class RecordStockMovementUseCase @Inject constructor(
     private val productRepository: ProductRepository,
-    private val movementRepository: StockMovementRepository
+    private val movementRepository: StockMovementRepository,
+    private val transactionRunner: TransactionRunner
 ) {
     suspend operator fun invoke(
         businessId: BusinessId,
@@ -91,8 +93,10 @@ class RecordStockMovementUseCase @Inject constructor(
                     note = note
                 )
 
-                productRepository.update(updatedProduct)
-                movementRepository.insert(movement)
+                transactionRunner.runInTransaction {
+                    productRepository.update(updatedProduct)
+                    movementRepository.insert(movement)
+                }
             }
             MovementType.OUT -> {
                 require(quantity > 0) { "La cantidad debe ser mayor a 0" }
@@ -119,8 +123,10 @@ class RecordStockMovementUseCase @Inject constructor(
                     note = note
                 )
 
-                productRepository.update(updatedProduct)
-                movementRepository.insert(movement)
+                transactionRunner.runInTransaction {
+                    productRepository.update(updatedProduct)
+                    movementRepository.insert(movement)
+                }
             }
         }
     }
