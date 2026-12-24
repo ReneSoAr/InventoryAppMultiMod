@@ -5,6 +5,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.inventoryappmultimod.core.database.local.AppDatabase
+import com.example.inventoryappmultimod.core.database.transaction.RoomTransactionRunner
+import com.example.inventoryappmultimod.core.common.transaction.TransactionRunner
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -54,4 +56,8 @@ object DatabaseModule {
 
     @Provides
     fun provideSyncQueueDao(database: AppDatabase) = database.syncQueueDao()
+
+    @Provides
+    fun provideTransactionRunner(database: AppDatabase): TransactionRunner =
+        RoomTransactionRunner(database)
 }
