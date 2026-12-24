@@ -1,5 +1,6 @@
 package com.example.inventoryappmultimod.feature.movement.ui.history
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.inventoryappmultimod.core.common.BusinessId
@@ -18,6 +19,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MovementHistoryViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
     private val getStockMovementsUseCase: GetStockMovementsUseCase
 ) : ViewModel() {
 
@@ -26,7 +28,8 @@ class MovementHistoryViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<MovementHistoryUiState>(MovementHistoryUiState.Loading)
     val uiState: StateFlow<MovementHistoryUiState> = _uiState.asStateFlow()
 
-    private var currentProductId: ProductId? = null
+    private var currentProductId: ProductId? =
+        savedStateHandle.get<String>("productId")?.let(::ProductId)
     private var currentStartDate: Long = getStartOfMonth()
     private var currentEndDate: Long = System.currentTimeMillis()
 

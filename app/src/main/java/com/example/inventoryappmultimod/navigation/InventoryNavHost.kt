@@ -38,7 +38,7 @@ fun InventoryNavHost(
                 onNavigateToProducts = { lowStock ->
                     navController.navigate(ProductList(initialLowStockFilter = lowStock))
                 },
-                onNavigateToMovementHistory = { navController.navigate(MovementHistory) },
+                onNavigateToMovementHistory = { navController.navigate(MovementHistory()) },
                 onNavigateToStatistics = { navController.navigate(Statistics) },
                 onNavigateToReports = { navController.navigate(Reports) },
                 onNavigateToProductDetail = { productId ->
@@ -71,7 +71,9 @@ fun InventoryNavHost(
                         StockMovementWithBarcode(scannedProductId = productId, movementType = movementType)
                     )
                 },
-                onNavigateToMovementHistory = { _ -> navController.navigate(MovementHistory) }
+                onNavigateToMovementHistory = { productId ->
+                    navController.navigate(MovementHistory(productId = productId))
+                }
             )
         }
 
