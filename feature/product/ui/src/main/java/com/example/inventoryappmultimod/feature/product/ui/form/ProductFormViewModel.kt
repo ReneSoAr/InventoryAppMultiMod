@@ -43,6 +43,8 @@ class ProductFormViewModel @Inject constructor(
     private val _events = MutableSharedFlow<ProductFormEvent>()
     val events: SharedFlow<ProductFormEvent> = _events.asSharedFlow()
 
+    private var latestCategories: List<Category> = emptyList()
+
     init {
         loadCategories()
         existingProductId?.let { loadProduct(it) } ?: run {
@@ -53,7 +55,7 @@ class ProductFormViewModel @Inject constructor(
                 salePrice = "",
                 minStockAlert = "0",
                 selectedCategory = null,
-                categories = emptyList(),
+                categories = latestCategories,
                 errors = emptyMap(),
                 isEditMode = false,
                 photoUri = null
@@ -64,6 +66,7 @@ class ProductFormViewModel @Inject constructor(
     private fun loadCategories() {
         getCategoriesUseCase(businessId)
             .onEach { categories ->
+                latestCategories = categories
                 updateFormState { it.copy(categories = categories) }
             }
             .launchIn(viewModelScope)
@@ -80,7 +83,7 @@ class ProductFormViewModel @Inject constructor(
                         salePrice = it.salePrice.toString(),
                         minStockAlert = it.minStockAlert.toString(),
                         selectedCategory = it.category,
-                        categories = emptyList(),
+                        categories = latestCategories,
                         errors = emptyMap(),
                         isEditMode = true,
                         photoUri = it.photoUri
