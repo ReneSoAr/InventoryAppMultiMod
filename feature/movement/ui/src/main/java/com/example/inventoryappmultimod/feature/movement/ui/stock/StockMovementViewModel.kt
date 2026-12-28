@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.inventoryappmultimod.core.common.BusinessId
 import com.example.inventoryappmultimod.core.common.ProductId
 import com.example.inventoryappmultimod.feature.movement.domain.model.MovementType
+import com.example.inventoryappmultimod.feature.movement.domain.model.StockCalculator
 import com.example.inventoryappmultimod.feature.product.domain.model.Product
 import com.example.inventoryappmultimod.feature.product.domain.usecase.GetProductByBarcodeUseCase
 import com.example.inventoryappmultimod.feature.product.domain.usecase.GetProductByIdUseCase
@@ -195,16 +196,20 @@ class StockMovementViewModel @Inject constructor(
 
         if (current.type == MovementType.IN) {
             val entryCost = current.unitCost.toDoubleOrNull() ?: return
-            val newWAC = if (product.currentStock == 0.0) {
-                entryCost
-            } else {
-                ((product.currentStock * product.weightedAverageCost) + (quantity * entryCost)) /
-                    (product.currentStock + quantity)
-            }
+            val newWAC = StockCalculator.calculateNewWeightedAverageCost(
+                currentStock = product.currentStock,
+                currentWeightedAverageCost = product.weightedAverageCost,
+                quantity = quantity,
+                entryCost = entryCost
+            )
             _uiState.value = current.copy(previewWAC = newWAC)
         } else {
             val salePrice = current.salePrice.toDoubleOrNull() ?: return
-            val profit = quantity * (salePrice - product.weightedAverageCost)
+            val profit = StockCalculator.calculateProfit(
+                quantity = quantity,
+                salePrice = salePrice,
+                weightedAverageCost = product.weightedAverageCost
+            )
             _uiState.value = current.copy(previewProfit = profit)
         }
     }

@@ -8,6 +8,7 @@ import com.example.inventoryappmultimod.feature.movement.domain.model.DashboardM
 import com.example.inventoryappmultimod.feature.movement.domain.model.MonthlyProfit
 import com.example.inventoryappmultimod.feature.movement.domain.model.MovementType
 import com.example.inventoryappmultimod.feature.movement.domain.model.StatisticsResult
+import com.example.inventoryappmultimod.feature.movement.domain.model.StockCalculator
 import com.example.inventoryappmultimod.feature.movement.domain.model.StockMovement
 import com.example.inventoryappmultimod.feature.product.domain.repository.ProductRepository
 import com.example.inventoryappmultimod.feature.movement.domain.repository.StockMovementRepository
@@ -67,12 +68,12 @@ class RecordStockMovementUseCase @Inject constructor(
                 require(quantity > 0) { "La cantidad debe ser mayor a 0" }
                 require(entryCost != null && entryCost >= 0) { "El costo debe ser mayor o igual a 0" }
 
-                val newWAC = if (product.currentStock == 0.0) {
-                    entryCost
-                } else {
-                    ((product.currentStock * product.weightedAverageCost) + (quantity * entryCost)) /
-                        (product.currentStock + quantity)
-                }
+                val newWAC = StockCalculator.calculateNewWeightedAverageCost(
+                    currentStock = product.currentStock,
+                    currentWeightedAverageCost = product.weightedAverageCost,
+                    quantity = quantity,
+                    entryCost = entryCost
+                )
 
                 val updatedProduct = product.copy(
                     currentStock = product.currentStock + quantity,
@@ -103,7 +104,11 @@ class RecordStockMovementUseCase @Inject constructor(
                 require(product.currentStock >= quantity) { "Stock insuficiente" }
 
                 val effectiveSalePrice = salePrice ?: product.salePrice
-                val profit = quantity * (effectiveSalePrice - product.weightedAverageCost)
+                val profit = StockCalculator.calculateProfit(
+                    quantity = quantity,
+                    salePrice = effectiveSalePrice,
+                    weightedAverageCost = product.weightedAverageCost
+                )
 
                 val updatedProduct = product.copy(
                     currentStock = product.currentStock - quantity,
