@@ -459,7 +459,7 @@ private fun CategoryCreationDialog(
 }
 
 private fun createImageUri(context: Context): Uri {
-    val imagesDir = File(context.cacheDir, "images").apply { mkdirs() }
+    val imagesDir = File(context.filesDir, "images").apply { mkdirs() }
     val file = File(imagesDir, "product_photo_${System.currentTimeMillis()}.jpg")
     return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
 }
